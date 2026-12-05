@@ -79,12 +79,12 @@ const defaultHighlights: SupportHighlight[] = [
   {
     title: content.support.highlights[0].title,
     description: content.support.highlights[0].description,
-    image: "/suporte/atendimento.png",
+    image: "/suporte/atendimento.webp",
   },
   {
     title: content.support.highlights[1].title,
     description: content.support.highlights[1].description,
-    image: "/suporte/juridico.png",
+    image: "/suporte/juridico.webp",
   },
 ];
 

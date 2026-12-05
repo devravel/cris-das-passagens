@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // Otimizador da Vercel desligado: a cota do Hobby (5 mil transformações/mês)
+    // estourou em 12/2026 e toda imagem fora do cache passou a voltar 402.
+    // Upload já sai em webp 1600px (compress-image.ts); fotos do Storage passam
+    // por /api/media com cache de CDN, pra não gastar o egress do Supabase.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
