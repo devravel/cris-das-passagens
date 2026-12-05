@@ -367,7 +367,7 @@ export const content = {
     qrCode: "/cadastur-qrcode-light.png",
     qrCodeAlt:
       "QR Code para verificar a certificação CADASTUR no site do Governo Federal",
-    logo: "/cadastur-logo-white.png",
+    logo: "/cadastur-logo-white.webp",
     logoAlt: "CADASTUR",
     paragraphs: [
       "Somos uma empresa comprometida com o turismo responsável e registrada no Ministério do Turismo.",

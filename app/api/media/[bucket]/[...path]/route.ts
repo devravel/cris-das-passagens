@@ -24,5 +24,20 @@ export async function GET(_request: Request, { params }: MediaRouteProps) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  return NextResponse.redirect(directUrl, 308);
+  // Repassa os bytes em vez de redirecionar: a CDN da Vercel guarda a resposta
+  // (path com timestamp + uuid nunca muda) e o Supabase só entrega no 1º acesso.
+  const upstream = await fetch(directUrl);
+
+  if (!upstream.ok || !upstream.body) {
+    // Supabase responde 400 pra objeto inexistente. Sem Cache-Control: falha
+    // passageira não fica presa na CDN.
+    return new Response(null, { status: upstream.status < 500 ? 404 : 502 });
+  }
+
+  return new Response(upstream.body, {
+    headers: {
+      "Content-Type": upstream.headers.get("content-type") ?? "application/octet-stream",
+      "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
+    },
+  });
 }
