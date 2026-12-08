@@ -1,11 +1,11 @@
 import type { ContentCta } from "@/config/content";
 
 /**
- * Ligada no lançamento (31/10, aprovado pelo Cris). Desligado:
- * /blue-friday dá 404, some do menu/sitemap/hero e a API recusa cadastros.
- * O admin (Blue Friday → Pedidos/Ranking) continua acessível.
+ * Ligada de 31/10 a 08/12 (encerrada a pedido do Cris). Desligado:
+ * /blue-friday redireciona pra home (next.config.ts), some do menu/sitemap/hero
+ * e a API recusa cadastros. O admin (Blue Friday → Pedidos/Ranking) continua acessível.
  */
-export const BLUE_FRIDAY_CAMPAIGN_ENABLED = true;
+export const BLUE_FRIDAY_CAMPAIGN_ENABLED = false;
 
 export const blueFridayCampaign = {
   /** Inscrições abrem à 0h deste dia (Brasília)… */
