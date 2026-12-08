@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { BLUE_FRIDAY_CAMPAIGN_ENABLED } from "./config/blue-friday-campaign";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
@@ -53,6 +55,11 @@ const nextConfig: NextConfig = {
         destination: "/icon.png",
         permanent: true,
       },
+      // Link da campanha circulou (grupo VIP, Instagram): sem a campanha, cai na home, não no 404.
+      // Temporário: a página pode voltar (ou apontar pra Blue Ofertas).
+      ...(BLUE_FRIDAY_CAMPAIGN_ENABLED
+        ? []
+        : [{ source: "/blue-friday", destination: "/", permanent: false }]),
     ];
   },
   async headers() {
