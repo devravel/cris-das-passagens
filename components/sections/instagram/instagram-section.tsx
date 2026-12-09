@@ -161,7 +161,8 @@ export async function InstagramSection({ sectionId = "instagram" }: { sectionId?
         <div className="mx-auto max-w-5xl">
           <InstagramProfileHeader feed={feed} />
           <div className="mt-8 sm:mt-10">
-            <InstagramPostsGrid posts={feed?.posts ?? placeholderPosts()} />
+            {/* Feed com menos de 6 (post escondido): completa com os locais pra grade não ficar com buraco. */}
+            <InstagramPostsGrid posts={[...(feed?.posts ?? []), ...placeholderPosts()].slice(0, 6)} />
           </div>
         </div>
       </ScrollReveal>

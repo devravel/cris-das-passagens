@@ -40,6 +40,13 @@ type BeholdFeed = {
 
 const MAX_POSTS = 6;
 
+/**
+ * Posts que não aparecem no site. Reel "Achou que a Blue Friday acabou?" (07/11):
+ * campanha encerrada a pedido do Cris (08/12). Some sozinho dos 6 do Behold
+ * quando ele postar mais — aí a linha pode sair.
+ */
+const HIDDEN_POST_IDS = new Set(["18098405981136129"]);
+
 function firstLine(text: string | undefined): string {
   return (text ?? "").split("\n")[0]?.trim().slice(0, 120) ?? "";
 }
@@ -54,7 +61,7 @@ export async function getInstagramFeed(): Promise<InstagramFeed | null> {
 
     const data = (await response.json()) as BeholdFeed;
     const posts = (data.posts ?? [])
-      .filter((post) => post.visibility !== "hidden")
+      .filter((post) => post.visibility !== "hidden" && !HIDDEN_POST_IDS.has(post.id))
       .map((post): InstagramPost | null => {
         const image = post.sizes?.medium?.mediaUrl ?? post.thumbnailUrl ?? post.mediaUrl;
         if (!image) return null;
