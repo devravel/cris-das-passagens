@@ -74,9 +74,15 @@ export function Select({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
-  // Opção ativa sempre visível dentro da lista rolável.
+  // Opção ativa sempre visível dentro da lista rolável — ao abrir e no teclado. No hover
+  // não: a lista andaria por baixo do ponteiro e o clique cairia na opção vizinha.
+  const fromPointer = useRef(false);
   useEffect(() => {
     if (!open || active < 0) return;
+    if (fromPointer.current) {
+      fromPointer.current = false;
+      return;
+    }
     listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
   }, [open, active]);
 
@@ -216,7 +222,11 @@ export function Select({
                 role="option"
                 aria-selected={isSelected}
                 aria-disabled={option.disabled || undefined}
-                onPointerMove={() => !option.disabled && setActive(index)}
+                onPointerMove={() => {
+                  if (option.disabled || index === active) return;
+                  fromPointer.current = true;
+                  setActive(index);
+                }}
                 onClick={() => pick(index)}
                 className={cn(
                   "flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 transition-colors",
